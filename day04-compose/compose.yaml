@@ -1,0 +1,12 @@
+services: 
+  hello: 
+    build: ../day03-dockerfile 
+    ports: 
+      - "8000:8000" 
+  web: 
+    image: nginx 
+    restart: always 
+    ports: 
+      - "8008:80" 
+    volumes: 
+      - ./html:/usr/share/nginx/html:ro 
